@@ -1,9 +1,7 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Training Institute</title></head>
-<body>
-<nav><a href="/">Training Institute</a></nav>
-<main>
+@extends('layouts.app')
+@section('title', 'Training Institute')
+@section('content')
 <h1>Training Institute</h1>
-<p><a href="/students">Manage students</a></p>
-<p><a href="/courses">Manage courses</a></p>
-</main></body></html>
+<p><a href="{{ route('students.index') }}">Manage students</a></p>
+<p><a href="{{ route('courses.index') }}">Manage courses</a></p>
+@endsection
