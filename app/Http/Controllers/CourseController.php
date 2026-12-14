@@ -10,7 +10,27 @@ class CourseController extends Controller
 {
     public function index(Request $request)
     {
-        return view('course.list', ['courses' => ($request->user()->role === 'admin' ? Course::query() : $request->user()->courses())->latest()->get()]);
+        return view('course.list', ['courses' => $this->visibleCourses($request)->get()]);
+    }
+
+    private function visibleCourses(Request $request)
+    {
+        $user = $request->user();
+        $query = $user->role === 'admin' ? Course::query() : $user->courses();
+
+        return $query->latest()->orderByDesc('id');
+    }
+
+    public function search(Request $request)
+    {
+        $request->validate(['search' => 'nullable|string']);
+        $term = trim((string) $request->query('search'));
+        $query = $this->visibleCourses($request);
+        if ($term !== '') {
+            $query->where('name', 'like', '%' . $term . '%');
+        }
+
+        return response()->json($query->get(['id', 'name', 'duration', 'fee', 'difficulty']));
     }
 
     public function create()
